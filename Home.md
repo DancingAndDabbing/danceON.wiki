@@ -4,9 +4,9 @@
 
 # danceON Development
 
-1. [danceON Development Environment Setup]()
-2. [danceON Development Process and Workflow]()
-3. [danceON Releases]()
+1. [danceON Development Environment Setup]() (_Page in progress_)
+2. [danceON Development Process and Workflow]() (_Page in progress_)
+3. [danceON Releases]() (_Page in progress_)
 
 
 # danceON Offline Video Processing
@@ -16,4 +16,4 @@ The [Offline Video Processing wiki](https://github.com/DancingAndDabbing/danceON
 
 # danceON Research, Press, and Media
 1. [danceON Research and Publications](https://github.com/DancingAndDabbing/danceON/wiki/danceON-Research-and-Publications)
-2. [danceON Videos and User Productions]()
+2. [danceON Videos and User Productions]() (_Page in progress_)
