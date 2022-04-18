@@ -1,0 +1,55 @@
+# danceON Offline Video Processing
+
+This wiki page provides information on the process and workflow for the offline processing of videos for use with [danceON](https://dancinganddabbing.github.io/danceON/) or [danceONml](https://dancinganddabbing.github.io/danceONml/). 
+
+The general workflow for processing a (collection of) video(s) is:
+1. Log into the CRUNCHIE server and send all videos to process to CRUNCHIE.
+2. Convert each video to a standard type, i.e., 30fps, `.mp4` format.
+3. Run OpenPose on the video to create: (a) a video with skeleton overlay and (b) a folder of JSON files (one skeleton per frame).
+4. Convert the folder containing the JSON files to a PoseNet JSON file (this is what danceON and Teachable Machine use).
+5. Send all the `.mp4` and JSON files back to you. You can then use the videos in danceON.
+
+Each of the above steps is explained in detail in the following sections.
+
+
+## Login Access to CRUNCHIE
+
+The first step to video processing is to log into the CRUNCHIE server through SSH (typically through a command-line terminal). Contact any member of the danceON research team to get the login information. After logging into CRUNCHIE, create a directory (i.e., folder) that will house the videos to be processed:
+
+`mkdir <name of directory>`
+
+> Example: After logging into CRUNCHIE, create a directory called `videostoprocess` to house the videos to be processed by entering the following command in the command-line terminal: `mkdir videostoprocess`
+
+In a separate command-line terminal, navigate to the parent of the directory in your local machine that contains your video(s) and use SCP to copy the directory of your videos into CRUNCHIE (you may be prompted for your password): 
+
+`scp -r <directory to copy> <username>@<domain>:<directory that will contain the copy>`
+
+> Example: You are in the `Desktop` directory of your local machine. Within `Desktop`, you have a `danceonvids` directory that contains the videos you are going to process. Copy `danceonvids` into the `videostoprocess` directory in CRUNCHIE by entering the following command in the command-line terminal: `scp -r danceonvids <username>@<domain>:videostoprocess`
+
+After the copy is complete, navigate into the directory you copied in CRUNCHIE. Inspect the contents of the directory to ensure that your videos are in the directory (e.g., list them down using `ls`).
+
+> Example: Navigate to the `danceonvids` directory you copied into the CRUNCHIE server by entering the following command in the command-line terminal: `cd videostoprocess/danceonvids`
+
+
+## Convert Videos to a Standard Type
+
+Create a directory named `converted`. Then, convert your video(s) to a format with 30fps in .mp4:
+
+`ffmpeg -i <filename of video to convert> -vcodec h264 -acodec mp2 -r 30  <new filename of video>.mp4`
+
+> Example: Convert your video `cooldance.mov` into the required format by entering the following command in the command-line terminal: `ffmpeg -i cooldance.mov -vcodec h264 -acodec mp2 -r 30  cooldance.mp4`
+
+
+## Run OpenPose to Generate a Video with Overlaid Skeleton and JSON files
+
+Run OpenPose on the video(s) you converted to create (a) a video(s) with the skeleton overlay and (b) a folder of JSON files with the body position data at each frame (one skeleton per frame):
+
+`op --video <video to process>.mp4 --write_video converted/<video to process>_skel.mp4 --write_json <video to process>_files --number_people_max 1 --part_candidates`
+
+> Example: Process the video `cooldance.mp4` by entering the following command in the command-line terminal: `op --video cooldance.mp4 --write_video converted/cooldance_skel.mp4 --write_json cooldance_files --number_people_max 1 --part_candidates`
+
+
+## Note: Future Plans with Offline Video Processing
+
+This wiki page will be updated in sync with development on danceON and may, in the future, be decomissioned as the need for offline processing becomes automated in future danceON iterations. We are planning to develop a back-end server that will house the automated video-processing functionality.
+
