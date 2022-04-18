@@ -1,0 +1,7 @@
+# danceON Research and Publications
+
+1. Shiyan Jiang, Kayla DesPortes, Yoav Bergner, Helen Zhang, Irene Lee, Katherine Moore, Yihong Cheng, Beatriz Paris, Benjamin Walsh, Aaron Guggenheim, Bridget Dalton, Stacey Forsyth, Tom Yeh, Bita Akram, Spencer Yoder, William Finzer, Jie Chao, Carolyn P. Rosé, Carnegie Mellon University, William Payne, Francisco Castro-Norwood, and Kathleen McDermott. _To appear_. Agents, Models, and Ethics: Importance of Interdisciplinary Explorations in AI Education. 16th International Conference of the Learning Sciences (ICLS)
+
+1. Benjamin Walsh, Safinah Ali, Francisco Castro, Kayla Desportes, Daniella DiPaola, Irene Lee, William Payne, Scott Sieke, and Helen Zhang. 2022. Making Art with and about Artificial Intelligence: Three Approaches to Teaching AI and AI Ethics to Middle and High School Students. In Proceedings of the 53rd ACM Technical Symposium on Computer Science Education V. 2 (SIGCSE 2022), Association for Computing Machinery, New York, NY, USA, 1203. DOI: https://doi.org/10.1145/3478432.3499157
+
+1. William Christopher Payne, Yoav Bergner, Mary Etta West, Carlie Charp, R. Benjamin Benjamin Shapiro, Danielle Albers Szafir, Edd V. Taylor, and Kayla DesPortes. 2021. danceON: Culturally Responsive Creative Computing. In Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems (CHI ’21), Association for Computing Machinery, New York, NY, USA, 1–16. DOI: https://doi.org/10.1145/3411764.3445149
