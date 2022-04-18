@@ -15,4 +15,5 @@ The [Offline Video Processing wiki](https://github.com/DancingAndDabbing/danceON
 
 
 # danceON Research, Press, and Media
-1. William Christopher Payne, Yoav Bergner, Mary Etta West, Carlie Charp, R. Benjamin Shapiro, Danielle Albers Szafir, Edd V. Taylor, and Kayla DesPortes. 2021. [DanceON: Culturally Responsive Creative Computing](https://doi.org/10.1145/3411764.3445149). In Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems (CHI '21). Association for Computing Machinery, New York, NY, USA, Article 96, 1–16.
+1. [danceON Research and Publications](https://github.com/DancingAndDabbing/danceON/wiki/danceON-Research-and-Publications)
+2. [danceON Videos and User Productions]()
