@@ -26,7 +26,7 @@ In a separate command-line terminal, navigate to the parent of the directory in 
 
 > Example: You are in the `Desktop` directory of your local machine. Within `Desktop`, you have a `danceonvids` directory that contains the videos you are going to process. Copy `danceonvids` into the `videostoprocess` directory in CRUNCHIE by entering the following command in the command-line terminal: `scp -r danceonvids <username>@<domain>:videostoprocess`
 
-After the copy is complete, navigate into the directory you copied in CRUNCHIE. Inspect the contents of the directory to ensure that your videos are in the directory (e.g., list them down using `ls`).
+After the copy is complete, navigate into the directory you copied in CRUNCHIE. Inspect the contents of the directory to ensure that your videos are in the directory (e.g., list them down using `ls -l`).
 
 > Example: Navigate to the `danceonvids` directory you copied into the CRUNCHIE server by entering the following command in the command-line terminal: `cd videostoprocess/danceonvids`
 
@@ -42,11 +42,52 @@ Create a directory named `converted`. Then, convert your video(s) to a format wi
 
 ## Run OpenPose to Generate a Video with Overlaid Skeleton and JSON files
 
-Run OpenPose on the video(s) you converted to create (a) a video(s) with the skeleton overlay and (b) a folder of JSON files with the body position data at each frame (one skeleton per frame):
+Run OpenPose on the video(s) you converted to create (a) a video(s) with the skeleton overlay and (b) a directory of JSON files with the body position data at each frame (one skeleton per frame):
 
 `op --video <video to process>.mp4 --write_video converted/<video to process>_skel.mp4 --write_json <video to process>_files --number_people_max 1 --part_candidates`
 
-> Example: Process the video `cooldance.mp4` by entering the following command in the command-line terminal: `op --video cooldance.mp4 --write_video converted/cooldance_skel.mp4 --write_json cooldance_files --number_people_max 1 --part_candidates`
+This will generate the following:
+1. A video with the skeleton overlay `<video to process>_skel.mp4` located in the `converted` directory
+2. A directory of JSON files `<video to process>_files` with the body position data of the video you processed
+
+> Example: Process the video `cooldance.mp4` by entering the following command in the command-line terminal: `op --video cooldance.mp4 --write_video converted/cooldance_skel.mp4 --write_json cooldance_files --number_people_max 1 --part_candidates`. This produces `cooldance_skel.mp4` inside the `converted` directory and the `cooldance_files` directory containing JSON files.
+
+
+## Convert JSON files to a PoseNet JSON file
+
+Convert the directory containing the JSON body position data files to a PoseNet JSON file:
+
+`~/scripts/op2kf2pn.R <name of directory containing the JSON body position data files>`
+
+This will generate a single PoseNet JSON file from all the JSON files in the supplied directory. The PoseNet JSON file is what danceON and Teachable Machine use.
+
+> Example: Process the directory containing the JSON body position data files, `cooldance_files`, by entering the following command in the command-line terminal: `~/scripts/op2kf2pn.R cooldance_files`. This produces `cooldance_files_kf.json`.
+
+You can inspect the JSON file produced by using the `cat` command (e.g., `cat cooldance_files_kf.json` -- Note that this will display the entire content of the JSON file in the command-line terminal).
+
+Note that the conversion approach above is one of three ways. Please check the [Addendum](#addendum) below for information on other approaches for conversion.
+
+You may also move the PoseNet JSON files into the `converted` directory to house all the related processed files together in one directory.
+
+> Example: Assuming that you are in the parent directory of `converted`, move all the PoseNet JSON files into the `converted` directory by entering the following command in the command-line terminal: mv *.json converted/`
+
+
+## Retrieve the danceON videos and JSON files
+
+
+## Addendum
+
+Other approaches to converting JSON files to a PoseNet JSON file are the following:
+
+(Assume the JSON files are in a directory called `cooldance_files`)
+
+1. Conversion: Raw Output
+`~/scripts/op2pn2.R cooldance_files`
+
+2. Conversion: Raw Output, uses low probability predictions to ensure no missing frames
+`node .../append.js cooldance_files`
+`node ../converter_coco.js cooldance_files.json`
+
 
 
 ## Note: Future Plans with Offline Video Processing
