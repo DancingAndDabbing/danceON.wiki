@@ -16,4 +16,4 @@ The [Offline Video Processing wiki](https://github.com/DancingAndDabbing/danceON
 
 # danceON Research, Press, and Media
 1. [danceON Research and Publications](https://github.com/DancingAndDabbing/danceON/wiki/danceON-Research-and-Publications)
-2. [danceON Videos and User Productions]() (_Page in progress_)
+2. [danceON Videos and User Productions](https://github.com/DancingAndDabbing/danceON/wiki/danceON-Videos-and-User-Productions)
