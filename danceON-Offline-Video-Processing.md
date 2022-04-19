@@ -69,10 +69,17 @@ Note that the conversion approach above is one of three ways. Please check the [
 
 You may also move the PoseNet JSON files into the `converted` directory to house all the related processed files together in one directory.
 
-> Example: Assuming that you are in the parent directory of `converted`, move all the PoseNet JSON files into the `converted` directory by entering the following command in the command-line terminal: mv *.json converted/`
+> Example: Assuming that you are in the parent directory of `converted`, move all the PoseNet JSON files into the `converted` directory by entering the following command in the command-line terminal: `mv *.json converted/`
 
 
 ## Retrieve the danceON videos and JSON files
+
+Retrieve the processed files from the remote CRUNCHIE server into your local machine (you may be prompted for your password):
+
+`scp -r <username>@<domain>:<CRUNCHIE directory location> <local directory destination>`
+
+> Example: You are in the `Desktop` directory of your local machine. Within `Desktop`, you have a `danceonvids` directory. In the CRUNCHIE server, you have a directory `videostoprocess`, which further contains the `converted` directory that houses all the files you want to copy locally. Copy from CRUNCHIE into your local machine by entering the following command in the command-line terminal: `scp -r <username>@domain>:videostoprocess/converted Desktop/danceonvids/`
+
 
 
 ## Addendum
@@ -82,9 +89,11 @@ Other approaches to converting JSON files to a PoseNet JSON file are the followi
 (Assume the JSON files are in a directory called `cooldance_files`)
 
 1. Conversion: Raw Output
+
 `~/scripts/op2pn2.R cooldance_files`
 
 2. Conversion: Raw Output, uses low probability predictions to ensure no missing frames
+
 `node .../append.js cooldance_files`
 `node ../converter_coco.js cooldance_files.json`
 
