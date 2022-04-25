@@ -12,6 +12,7 @@ The general workflow for processing a (collection of) video(s) is:
 Each of the above steps is explained in detail in the following sections.
 
 
+
 ## Login Access to CRUNCHIE
 
 The first step to video processing is to log into the CRUNCHIE server through SSH (typically through a command-line terminal). Contact any member of the danceON research team to get the login information. 
@@ -37,6 +38,7 @@ After the copy is complete, navigate into the directory you copied in CRUNCHIE. 
 > Example: Navigate to the `danceonvids` directory you copied into the CRUNCHIE server by entering the following command in the command-line terminal: `cd videostoprocess/danceonvids`
 
 
+
 ## Convert Videos to a Standard Type
 
 Create a directory named `converted`. Then, convert your video(s) to a format with 30fps in .mp4:
@@ -44,6 +46,13 @@ Create a directory named `converted`. Then, convert your video(s) to a format wi
 `ffmpeg -i <filename of video to convert> -vcodec h264 -acodec mp2 -r 30  <new filename of video>.mp4`
 
 > Example: Convert your video `cooldance.mov` into the required format by entering the following command in the command-line terminal: `ffmpeg -i cooldance.mov -vcodec h264 -acodec mp2 -r 30  cooldance.mp4`
+
+### Note: Fixing rotations with conversions
+
+Sometimes, the command above will rotate the videos. To address that, use the `-noautorotate` flag, for example:
+
+`ffmpeg -noautorotate -i <filename of video to convert> -vcodec h264 -acodec mp2 -r 30  <new filename of video>.mp4`
+
 
 
 ## Run OpenPose to Generate a Video with Overlaid Skeleton and JSON files
@@ -57,6 +66,7 @@ This will generate the following:
 2. A directory of JSON files `<video to process>_files` with the body position data of the video you processed
 
 > Example: Process the video `cooldance.mp4` by entering the following command in the command-line terminal: `op --video cooldance.mp4 --write_video converted/cooldance_skel.mp4 --write_json cooldance_files --number_people_max 1 --part_candidates`. This produces `cooldance_skel.mp4` inside the `converted` directory and the `cooldance_files` directory containing JSON files.
+
 
 
 ## Convert JSON files to a PoseNet JSON file
@@ -76,6 +86,7 @@ Note that the conversion approach above is one of three ways. Please check the [
 You may also move the PoseNet JSON files into the `converted` directory to house all the related processed files together in one directory.
 
 > Example: Assuming that you are in the parent directory of `converted`, move all the PoseNet JSON files into the `converted` directory by entering the following command in the command-line terminal: `mv *.json converted/`
+
 
 
 ## Retrieve the danceON videos and JSON files
