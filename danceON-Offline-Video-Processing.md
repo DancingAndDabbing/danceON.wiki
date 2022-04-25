@@ -16,9 +16,9 @@ Each of the above steps is explained in detail in the following sections.
 
 The first step to video processing is to log into the CRUNCHIE server through SSH (typically through a command-line terminal). Contact any member of the danceON research team to get the login information. 
 
-`ssh <username>@domain`
+`ssh <username>@<domain>`
 
-`<you will be asked for your password here`
+`<you will be asked for your password here>`
 
 After logging into CRUNCHIE, create a directory (i.e., folder) that will house the videos to be processed:
 
