@@ -67,6 +67,12 @@ This will generate the following:
 
 > Example: Process the video `cooldance.mp4` by entering the following command in the command-line terminal: `op --video cooldance.mp4 --write_video converted/cooldance_skel.mp4 --write_json cooldance_files --number_people_max 1 --part_candidates`. This produces `cooldance_skel.mp4` inside the `converted` directory and the `cooldance_files` directory containing JSON files.
 
+### Note: Fixing rotations
+
+Sometimes, the command above will rotate and flip the videos. To address that, use the `--frame_rotate` flag (use `180` for the value) and the `--frame_flip` flag (use `true` for the value), for example:
+
+`op --video <video to process>.mp4 --write_video converted/<video to process>_skel.mp4 --frame_rotate 180 --frame_flip true --write_json <video to process>_files --number_people_max 1 --part_candidates`
+
 
 
 ## Convert JSON files to a PoseNet JSON file
