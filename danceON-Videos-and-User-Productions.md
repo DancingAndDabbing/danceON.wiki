@@ -2,4 +2,5 @@
 
 This page lists different videos and productions by users of danceON.
 
-1. [danceON Internship 2021](https://www.youtube.com/watch?v=MuBITZYwfJo) by students from [STEM From Dance](https://www.stemfromdance.org/)
+1. [danceON walkthrough](https://youtu.be/4G23BHJckVo) by NYU PhD Candidate Willie Payne
+2. [danceON Internship 2021](https://www.youtube.com/watch?v=MuBITZYwfJo) by students from [STEM From Dance](https://www.stemfromdance.org/)
