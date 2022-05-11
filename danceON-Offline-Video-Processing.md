@@ -45,6 +45,8 @@ Create a directory named `converted`. Then, convert your video(s) to a format wi
 
 `ffmpeg -i <filename of video to convert> -vcodec h264 -acodec mp2 -r 30  <new filename of video>.mp4`
 
+This produces an .mp4 video without sound.
+
 > Example: Convert your video `cooldance.mov` into the required format by entering the following command in the command-line terminal: `ffmpeg -i cooldance.mov -vcodec h264 -acodec mp2 -r 30  cooldance.mp4`
 
 ### Note: Fixing rotations with conversions
@@ -52,6 +54,14 @@ Create a directory named `converted`. Then, convert your video(s) to a format wi
 Sometimes, the command above will rotate the videos. To address that, use the `-noautorotate` flag, for example:
 
 `ffmpeg -noautorotate -i <filename of video to convert> -vcodec h264 -acodec mp2 -r 30  <new filename of video>.mp4`
+
+### Note: Converting with sound
+
+To convert with sound, change the value of the `-acodec` flag from `mp2` to `aac`, for example:
+
+`ffmpeg -i <filename of video to convert> -vcodec h264 -acodec aac -r 30  <new filename of video>.mp4`
+
+This produces an .mp4 video with sound in the same quality as the original video format.
 
 
 
