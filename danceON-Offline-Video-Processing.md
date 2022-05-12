@@ -63,6 +63,12 @@ To convert with sound, change the value of the `-acodec` flag from `mp2` to `aac
 
 This produces an .mp4 video with sound in the same quality as the original video format.
 
+To convert with sound and increase the volume, use the `-filter:a` flag and `volume` audio filter. The following example increases the volume by 50dB:
+
+`ffmpeg -i <filename of video to convert> -vcodec h264 -acodec aac -filter:a "volume=50dB" -r 30  <new filename of video>.mp4`
+
+This produces an .mp4 video with sound increased by 50dB.
+
 
 
 ## Run OpenPose to Generate a Video with Overlaid Skeleton and JSON files
